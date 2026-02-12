@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+
+  tests:
+    build: .
+    depends_on:
+      - chrome
+    environment:
+      - SELENIUM_URL=http://chrome:4444/wd/hub
+    volumes:
+      - ./screenshots:/app/screenshots
